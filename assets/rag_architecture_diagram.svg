@@ -1,0 +1,122 @@
+<svg width="100%" viewBox="0 0 680 580" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <!-- Row 1: Ingestion pipeline label -->
+  <text font-size="12" x="340" y="30" text-anchor="middle" fill="#888780">ingestion pipeline</text>
+
+  <!-- PDF docs -->
+  <rect x="40" y="44" width="100" height="44" rx="8" fill="#D3D1C7" stroke="#5F5E5A" stroke-width="0.5"/>
+  <text font-size="14" font-weight="500" x="90" y="62" text-anchor="middle" dominant-baseline="central" fill="#2C2C2A">PDF docs</text>
+  <text font-size="12" x="90" y="76" text-anchor="middle" dominant-baseline="central" fill="#5F5E5A">enterprise files</text>
+
+  <line x1="140" y1="66" x2="168" y2="66" stroke="#888780" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- PyMuPDF4LLM -->
+  <rect x="170" y="44" width="120" height="44" rx="8" fill="#9FE1CB" stroke="#0F6E56" stroke-width="0.5"/>
+  <text font-size="14" font-weight="500" x="230" y="62" text-anchor="middle" dominant-baseline="central" fill="#085041">PyMuPDF4LLM</text>
+  <text font-size="12" x="230" y="76" text-anchor="middle" dominant-baseline="central" fill="#0F6E56">markdown extraction</text>
+
+  <line x1="290" y1="66" x2="318" y2="66" stroke="#888780" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Hierarchical Chunking -->
+  <rect x="320" y="44" width="140" height="44" rx="8" fill="#9FE1CB" stroke="#0F6E56" stroke-width="0.5"/>
+  <text font-size="14" font-weight="500" x="390" y="62" text-anchor="middle" dominant-baseline="central" fill="#085041">Hierarchical chunking</text>
+  <text font-size="12" x="390" y="76" text-anchor="middle" dominant-baseline="central" fill="#0F6E56">parent 1200 / child 900</text>
+
+  <line x1="460" y1="66" x2="488" y2="66" stroke="#888780" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- BGE Embedding -->
+  <rect x="490" y="44" width="150" height="44" rx="8" fill="#9FE1CB" stroke="#0F6E56" stroke-width="0.5"/>
+  <text font-size="14" font-weight="500" x="565" y="62" text-anchor="middle" dominant-baseline="central" fill="#085041">BGE embedding</text>
+  <text font-size="12" x="565" y="76" text-anchor="middle" dominant-baseline="central" fill="#0F6E56">bge-small-zh · 512 dim</text>
+
+  <!-- Arrow down from BGE to Qdrant -->
+  <line x1="565" y1="88" x2="565" y2="148" stroke="#888780" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Qdrant -->
+  <rect x="460" y="150" width="160" height="44" rx="8" fill="#CECBF6" stroke="#534AB7" stroke-width="0.5"/>
+  <text font-size="14" font-weight="500" x="540" y="168" text-anchor="middle" dominant-baseline="central" fill="#26215C">Qdrant</text>
+  <text font-size="12" x="540" y="182" text-anchor="middle" dominant-baseline="central" fill="#3C3489">vector store · local</text>
+
+  <!-- Parent store -->
+  <rect x="460" y="220" width="160" height="44" rx="8" fill="#CECBF6" stroke="#534AB7" stroke-width="0.5"/>
+  <text font-size="14" font-weight="500" x="540" y="238" text-anchor="middle" dominant-baseline="central" fill="#26215C">Parent store</text>
+  <text font-size="12" x="540" y="252" text-anchor="middle" dominant-baseline="central" fill="#3C3489">JSONL · local disk</text>
+
+  <!-- Arrow from chunking down to parent store -->
+  <path d="M390 88 L390 242 L458 242" fill="none" stroke="#B4B2A9" stroke-width="1" marker-end="url(#arrow)"/>
+
+  <!-- Divider line -->
+  <line x1="40" y1="300" x2="640" y2="300" stroke="#D3D1C7" stroke-width="0.5" stroke-dasharray="4 4"/>
+  <text font-size="12" x="340" y="320" text-anchor="middle" fill="#888780">query pipeline</text>
+
+  <!-- User query -->
+  <rect x="40" y="330" width="100" height="44" rx="8" fill="#D3D1C7" stroke="#5F5E5A" stroke-width="0.5"/>
+  <text font-size="14" font-weight="500" x="90" y="348" text-anchor="middle" dominant-baseline="central" fill="#2C2C2A">User query</text>
+  <text font-size="12" x="90" y="362" text-anchor="middle" dominant-baseline="central" fill="#5F5E5A">natural language</text>
+
+  <!-- Arrow split to Dense and BM25 -->
+  <path d="M140 352 L165 352 L165 316 L178 316" fill="none" stroke="#B4B2A9" stroke-width="1" marker-end="url(#arrow)"/>
+  <path d="M140 352 L165 352 L165 396 L178 396" fill="none" stroke="#B4B2A9" stroke-width="1" marker-end="url(#arrow)"/>
+
+  <!-- Dense search -->
+  <rect x="180" y="294" width="120" height="44" rx="8" fill="#B5D4F4" stroke="#185FA5" stroke-width="0.5"/>
+  <text font-size="14" font-weight="500" x="240" y="312" text-anchor="middle" dominant-baseline="central" fill="#042C53">Dense search</text>
+  <text font-size="12" x="240" y="326" text-anchor="middle" dominant-baseline="central" fill="#0C447C">BGE · cosine sim</text>
+
+  <!-- BM25 search -->
+  <rect x="180" y="374" width="120" height="44" rx="8" fill="#B5D4F4" stroke="#185FA5" stroke-width="0.5"/>
+  <text font-size="14" font-weight="500" x="240" y="392" text-anchor="middle" dominant-baseline="central" fill="#042C53">BM25 search</text>
+  <text font-size="12" x="240" y="406" text-anchor="middle" dominant-baseline="central" fill="#0C447C">jieba · keyword</text>
+
+  <!-- Arrows to RRF -->
+  <path d="M300 316 L330 316 L330 352 L348 352" fill="none" stroke="#B4B2A9" stroke-width="1" marker-end="url(#arrow)"/>
+  <path d="M300 396 L330 396 L330 362 L348 362" fill="none" stroke="#B4B2A9" stroke-width="1" marker-end="url(#arrow)"/>
+
+  <!-- RRF Fusion -->
+  <rect x="350" y="330" width="110" height="44" rx="8" fill="#F5C4B3" stroke="#993C1D" stroke-width="0.5"/>
+  <text font-size="14" font-weight="500" x="405" y="348" text-anchor="middle" dominant-baseline="central" fill="#4A1B0C">RRF fusion</text>
+  <text font-size="12" x="405" y="362" text-anchor="middle" dominant-baseline="central" fill="#712B13">rank merge · top 10</text>
+
+  <line x1="460" y1="352" x2="488" y2="352" stroke="#888780" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Cohere Reranker -->
+  <rect x="490" y="330" width="150" height="44" rx="8" fill="#F5C4B3" stroke="#993C1D" stroke-width="0.5"/>
+  <text font-size="14" font-weight="500" x="565" y="348" text-anchor="middle" dominant-baseline="central" fill="#4A1B0C">Cohere reranker</text>
+  <text font-size="12" x="565" y="362" text-anchor="middle" dominant-baseline="central" fill="#712B13">multilingual-v3 · top 3</text>
+
+  <!-- Arrow from Qdrant to Dense search -->
+  <path d="M480 172 L240 172 L240 292" fill="none" stroke="#D3D1C7" stroke-width="0.8" stroke-dasharray="3 3" marker-end="url(#arrow)"/>
+
+  <!-- Arrow from parent store to generation -->
+  <path d="M540 264 L540 490 L462 490" fill="none" stroke="#D3D1C7" stroke-width="0.8" stroke-dasharray="3 3" marker-end="url(#arrow)"/>
+
+  <!-- Arrow from reranker to generation -->
+  <path d="M565 374 L565 490 L462 490" fill="none" stroke="#B4B2A9" stroke-width="1" marker-end="url(#arrow)"/>
+
+  <!-- Generation -->
+  <rect x="270" y="468" width="190" height="44" rx="8" fill="#FAC775" stroke="#854F0B" stroke-width="0.5"/>
+  <text font-size="14" font-weight="500" x="365" y="486" text-anchor="middle" dominant-baseline="central" fill="#412402">DeepSeek generation</text>
+  <text font-size="12" x="365" y="500" text-anchor="middle" dominant-baseline="central" fill="#633806">context · hallucination control</text>
+
+  <line x1="270" y1="490" x2="188" y2="490" stroke="#888780" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- Answer -->
+  <rect x="40" y="468" width="146" height="44" rx="8" fill="#D3D1C7" stroke="#5F5E5A" stroke-width="0.5"/>
+  <text font-size="14" font-weight="500" x="113" y="486" text-anchor="middle" dominant-baseline="central" fill="#2C2C2A">Answer + source</text>
+  <text font-size="12" x="113" y="500" text-anchor="middle" dominant-baseline="central" fill="#5F5E5A">Streamlit UI</text>
+
+  <!-- Legend -->
+  <rect x="40" y="540" width="12" height="12" rx="2" fill="#9FE1CB"/>
+  <text font-size="12" x="58" y="551" fill="#5F5E5A">ingestion</text>
+  <rect x="140" y="540" width="12" height="12" rx="2" fill="#B5D4F4"/>
+  <text font-size="12" x="158" y="551" fill="#5F5E5A">retrieval</text>
+  <rect x="240" y="540" width="12" height="12" rx="2" fill="#F5C4B3"/>
+  <text font-size="12" x="258" y="551" fill="#5F5E5A">rerank + generate</text>
+  <rect x="400" y="540" width="12" height="12" rx="2" fill="#CECBF6"/>
+  <text font-size="12" x="418" y="551" fill="#5F5E5A">storage</text>
+</svg>

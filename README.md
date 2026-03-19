@@ -8,6 +8,10 @@
 该项目实现了一条完整的 RAG 问答链路，包括文档解析、分块、向量化、混合检索、重排序与答案生成。  
 系统能够基于企业内部 PDF 文档回答问题，并输出带来源的可追溯回答，以降低幻觉风险、提升知识获取效率。
 
+## Architecture
+
+![RAG Architecture](assets/rag_architecture_diagram.svg)
+
 ## Features
 
 - 支持企业内部 PDF 文档问答
@@ -34,6 +38,11 @@ PDF文档 → PyMuPDF解析 → Hierarchical Chunking
 - **精排**：Cohere Rerank multilingual-v3.0
 - **生成模型**：DeepSeek Chat
 - **前端**：Streamlit
+
+## Demo
+
+![Flow](assets/demo.png)
+
 
 ## 快速启动
 
